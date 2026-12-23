@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李国辉的项目作品集</title>
+<meta name="description" content="PX4 三维避障、STM32 旋转倒立摆、Pixhawk 四旋翼与 RoboMaster 空中机器人。图文与演示动画。">
+<style>
+*{box-sizing:border-box}
+html{background:white;color:#202020;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body,h1,h2,figure,p{margin:0}
+article{width:min(100%,730px);margin:auto;padding:clamp(25px,4vw,50px) 24px 70px}
+h1{font-size:1.78rem;line-height:1.4;font-weight:650;letter-spacing:.03em}
+header p{font-size:.91rem;line-height:1.6;color:#777;margin-top:10px}
+section{margin-top:40px;padding-top:36px;border-top:1px solid #eaeaea}
+header+section{margin-top:26px;padding-top:27px}
+h2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:1.3rem;line-height:1.45;font-weight:650;margin-bottom:17px}
+small{font-weight:400;font-size:.9rem;white-space:nowrap;color:#547467}
+figure+figure{margin-top:30px}
+figcaption{margin-top:12px;letter-spacing:.028em;line-height:1.85;font-size:1.035rem;color:#393939;text-wrap:pretty}
+strong{font-weight:600;color:#187056;margin-right:.8em}
+.movie,.pair img{background:#f0f3f5;border-radius:5px;overflow:hidden}
+.movie{position:relative;aspect-ratio:16/9;background:#132536}
+video,.movie button,.movie button img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.movie button{cursor:pointer;border:0;background:#132536;padding:0;font:inherit;color:white}
+.movie button[hidden]{display:none}
+.movie button:focus-visible{outline:3px solid #29bb91;outline-offset:-4px}
+.movie button img.hover{object-position:100% center}
+.movie button:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,#0006)}
+.play{display:grid;place-items:center;width:clamp(54px,10vw,72px);aspect-ratio:1;border-radius:50%;background:#0007;position:absolute;inset:0;margin:auto;border:2px solid #fffe;transition:background .2s}
+.play svg{width:46%}.movie button:hover .play{background:#000a}
+.stamp{position:absolute;bottom:13px;right:16px;font-size:.875rem;z-index:1;color:white;text-shadow:0 1px 4px #0008;font-variant-numeric:tabular-nums}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair img{width:100%;aspect-ratio:1.5;object-fit:cover;display:block}
+@media(max-width:600px){
+article{padding:24px 19px 46px}
+h1{font-size:1.46rem}header p{font-size:.865rem}
+h2{font-size:1.13rem;margin-bottom:14px}small{font-size:.825rem}
+header+section{margin-top:20px;padding-top:22px}
+section{margin-top:30px;padding-top:26px}figcaption{font-size:1rem;margin-top:9px;line-height:1.78}
+figure+figure{margin-top:24px}.pair{gap:6px}.stamp{font-size:.8rem;bottom:9px;right:11px}
+}
+@media(max-width:365px){h2{font-size:1rem}article{padding-inline:15px}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header><h1>李国辉的项目作品集</h1>
+<p>预览版 · 配图为 AI 示意图，视频为演示动画。</p></header>
+<section><h2>PX4 无人机三维避障系统<small>飞控实习</small></h2>
+<figure>
+<div class="movie">
+<video src="brake.mp4" poster="project0.jpg" preload="none" controls playsinline aria-label="自动刹停演示动画"></video>
+<button type="button" aria-label="播放自动刹停演示动画" hidden><img src="project0.jpg" alt=""><span class="play"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5.6Q9 3.7 10.8 4.7L28 15Q29.5 16 28 17L10.8 27.3Q9 28.3 9 26.4Z" fill="currentColor"/></svg></span><span class="stamp">动画示意　00:07</span></button>
+</div>
+<figcaption><strong>自动刹停</strong>无人机以 3 m/s 的速度飞向障碍物，在没有人工干预的情况下自动减速，最终在距障碍物约 5 米处刹停。</figcaption>
+</figure>
+<figure>
+<div class="movie">
+<video src="escape.mp4" poster="hover.jpg" preload="none" controls playsinline aria-label="主动避让演示动画"></video>
+<button type="button" aria-label="播放主动避让演示动画" hidden><img src="hover.jpg" class="hover" alt=""><span class="play"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5.6Q9 3.7 10.8 4.7L28 15Q29.5 16 28 17L10.8 27.3Q9 28.3 9 26.4Z" fill="currentColor"/></svg></span><span class="stamp">动画示意　00:06</span></button>
+</div>
+<figcaption><strong>主动避让</strong>障碍物靠近悬停中的无人机时，飞机自动后退，与障碍物保持安全距离。</figcaption>
+</figure></section>
+<section><h2>STM32 旋转倒立摆<small>独立项目</small></h2>
+<figure>
+<div class="movie">
+<video src="pendulum.mp4" poster="project1.jpg" preload="none" controls playsinline aria-label="自动起摆与抗扰动演示动画"></video>
+<button type="button" aria-label="播放自动起摆与抗扰动演示动画" hidden><img src="project1.jpg" alt=""><span class="play"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5.6Q9 3.7 10.8 4.7L28 15Q29.5 16 28 17L10.8 27.3Q9 28.3 9 26.4Z" fill="currentColor"/></svg></span><span class="stamp">动画示意　00:09</span></button>
+</div>
+<figcaption><strong>自动起摆与抗扰动</strong>摆杆从自然下垂状态自动起摆并保持直立。受到轻微扰动后，摆杆自行恢复平衡。</figcaption>
+</figure></section>
+<section><h2>Pixhawk 四旋翼避障系统<small>本科毕设</small></h2>
+<figure>
+<div class="pair"><img src="project2.jpg" alt="F450 四旋翼整机示意图"><img src="airframe.jpg" alt="机身搭载的飞控与接线示意图"></div>
+<figcaption>为避障测试组装的 F450 四旋翼无人机，左图为整机，右图为飞控和接线细节。</figcaption>
+</figure>
+<figure>
+<div class="pair"><img src="board.jpg" alt="集线板设计示意图"><img src="pcb.jpg" alt="集线板实物外观示意图"></div>
+<figcaption>为连接四个方向的超声波测距模块，自行设计并制作的 I²C 集线板。</figcaption>
+</figure>
+<figure>
+<div class="movie">
+<video src="sonar.mp4" poster="project2.jpg" preload="none" controls playsinline aria-label="定高避障演示动画"></video>
+<button type="button" aria-label="播放定高避障演示动画" hidden><img src="project2.jpg" alt=""><span class="play"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5.6Q9 3.7 10.8 4.7L28 15Q29.5 16 28 17L10.8 27.3Q9 28.3 9 26.4Z" fill="currentColor"/></svg></span><span class="stamp">动画示意　00:06</span></button>
+</div>
+<figcaption><strong>定高避障</strong>无人机在定高模式下向前飞行，检测到前方障碍物后停止前进。</figcaption>
+</figure></section>
+<section><h2>RoboMaster 空中机器人<small>竞赛项目</small></h2>
+<figure>
+<div class="pair"><img src="model.jpg" alt="空中机器人三维模型示意图"><img src="project3.jpg" alt="空中机器人飞行姿态示意图"></div>
+<figcaption>空中机器人整机与云台。左图展示三维结构，右图展示飞行姿态。</figcaption>
+</figure></section>
+</article>
+</main>
+<script>
+const movies=Array.from(document.querySelectorAll('video'));
+movies.forEach(v=>{
+ const b=v.nextElementSibling;
+ b.hidden=false;
+ function showCover(){b.hidden=false}
+ b.addEventListener('click',()=>{
+   b.hidden=true;
+   v.play().catch(()=>{b.hidden=true;v.controls=true});
+ });
+ v.addEventListener('play',()=>{b.hidden=true;movies.forEach(other=>{if(v!==other)other.pause()})});
+ v.addEventListener('ended',showCover);
+});
+</script>
+</body>
+</html>
