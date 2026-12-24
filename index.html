@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>李国辉的项目作品集</title>
-<meta name="description" content="PX4 三维避障、STM32 旋转倒立摆、Pixhawk 四旋翼与 RoboMaster 空中机器人。图文与演示动画。">
+<meta name="description" content="PX4 三维避障、STM32 旋转倒立摆、Pixhawk 四旋翼与 RoboMaster 空中机器人。项目实拍与测试视频。">
 <style>
 *{box-sizing:border-box}
 html{background:white;color:#202020;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -19,26 +19,35 @@ small{font-weight:400;font-size:.9rem;white-space:nowrap;color:#547467}
 figure+figure{margin-top:30px}
 figcaption{margin-top:12px;letter-spacing:.028em;line-height:1.85;font-size:1.035rem;color:#393939;text-wrap:pretty}
 strong{font-weight:600;color:#187056;margin-right:.8em}
-.movie,.pair img{background:#f0f3f5;border-radius:5px;overflow:hidden}
-.movie{position:relative;aspect-ratio:16/9;background:#132536}
-video,.movie button,.movie button img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-.movie button{cursor:pointer;border:0;background:#132536;padding:0;font:inherit;color:white}
-.movie button[hidden]{display:none}
-.movie button:focus-visible{outline:3px solid #29bb91;outline-offset:-4px}
-.movie button img.hover{object-position:100% center}
-.movie button:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,#0006)}
-.play{display:grid;place-items:center;width:clamp(54px,10vw,72px);aspect-ratio:1;border-radius:50%;background:#0007;position:absolute;inset:0;margin:auto;border:2px solid #fffe;transition:background .2s}
-.play svg{width:46%}.movie button:hover .play{background:#000a}
-.stamp{position:absolute;bottom:13px;right:16px;font-size:.875rem;z-index:1;color:white;text-shadow:0 1px 4px #0008;font-variant-numeric:tabular-nums}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pair img{width:100%;aspect-ratio:1.5;object-fit:cover;display:block}
+img,video,.photo{display:block;width:100%;border-radius:5px}
+img{height:auto;background:#eee}
+.photo{cursor:zoom-in}
+.triptych{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.triptych .photo:first-child{grid-row:span 2}
+.triptych .photo:not(:first-child){position:relative}
+.triptych .photo:not(:first-child) img{position:absolute;height:100%;object-fit:cover;object-position:50% 55%}
+.movie{position:relative;overflow:hidden;border-radius:5px;margin:auto;background:#161918}
+.vertical{width:min(100%,338px)}
+video{height:auto;object-fit:contain}
+button{border:0;cursor:pointer;padding:0;color:white;font:inherit}
+.cover{position:absolute;inset:0;width:100%;background:linear-gradient(transparent 70%,#0005)}
+.play{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#0007;position:absolute;inset:0;margin:auto;border:2px solid #fffe}
+.play:before{content:"";margin-left:5px;border-left:17px solid white;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.cover:hover .play{background:#000a}
+.stamp{position:absolute;bottom:12px;right:14px;font-size:.875rem;text-shadow:0 1px 4px #0008;font-variant-numeric:tabular-nums}
+.cover:focus-visible{outline:3px solid #29bb91;outline-offset:-4px}
+dialog{border:0;padding:0;max-width:96vw;max-height:96vh;background:transparent;overflow:visible}
+dialog::backdrop{background:#000d}
+dialog img{max-height:92vh;max-height:92dvh;width:auto;max-width:96vw;object-fit:contain}
+dialog button{position:absolute;right:8px;top:8px;border-radius:50%;background:#0009;width:40px;height:40px;font:28px/1 Arial}
+html:has(dialog[open]){overflow:hidden}
 @media(max-width:600px){
 article{padding:24px 19px 46px}
 h1{font-size:1.46rem}header p{font-size:.865rem}
 h2{font-size:1.13rem;margin-bottom:14px}small{font-size:.825rem}
 header+section{margin-top:20px;padding-top:22px}
 section{margin-top:30px;padding-top:26px}figcaption{font-size:1rem;margin-top:9px;line-height:1.78}
-figure+figure{margin-top:24px}.pair{gap:6px}.stamp{font-size:.8rem;bottom:9px;right:11px}
+figure+figure{margin-top:24px}.triptych{gap:5px}
 }
 @media(max-width:365px){h2{font-size:1rem}article{padding-inline:15px}}
 </style>
@@ -47,66 +56,92 @@ figure+figure{margin-top:24px}.pair{gap:6px}.stamp{font-size:.8rem;bottom:9px;ri
 <main>
 <article>
 <header><h1>李国辉的项目作品集</h1>
-<p>预览版 · 配图为 AI 示意图，视频为演示动画。</p></header>
+<p>无人机飞控与运动控制 · 实物照片与测试视频</p></header>
 <section><h2>PX4 无人机三维避障系统<small>飞控实习</small></h2>
 <figure>
-<div class="movie">
-<video src="brake.mp4" poster="project0.jpg" preload="none" controls playsinline aria-label="自动刹停演示动画"></video>
-<button type="button" aria-label="播放自动刹停演示动画" hidden><img src="project0.jpg" alt=""><span class="play"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5.6Q9 3.7 10.8 4.7L28 15Q29.5 16 28 17L10.8 27.3Q9 28.3 9 26.4Z" fill="currentColor"/></svg></span><span class="stamp">动画示意　00:07</span></button>
+<div class="triptych">
+<a class="photo" href="test-1.webp"><img src="test-1.webp" width="1536" height="2048" alt="从上方看装好桨叶的四旋翼测试机"></a>
+<a class="photo" href="test-2.webp"><img src="test-2.webp" alt="室内测试场地上拆下桨叶的无人机"></a>
+<a class="photo" href="test-3.webp"><img src="test-3.webp" alt="电脑连接飞控，查看障碍物距离数据"></a>
 </div>
-<figcaption><strong>自动刹停</strong>无人机以 3 m/s 的速度飞向障碍物，在没有人工干预的情况下自动减速，最终在距障碍物约 5 米处刹停。</figcaption>
+<figcaption><strong>避障测试机</strong>拆下桨叶后，将测试机连接到电脑，查看飞控接收到的障碍物距离数据。</figcaption>
 </figure>
 <figure>
 <div class="movie">
-<video src="escape.mp4" poster="hover.jpg" preload="none" controls playsinline aria-label="主动避让演示动画"></video>
-<button type="button" aria-label="播放主动避让演示动画" hidden><img src="hover.jpg" class="hover" alt=""><span class="play"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5.6Q9 3.7 10.8 4.7L28 15Q29.5 16 28 17L10.8 27.3Q9 28.3 9 26.4Z" fill="currentColor"/></svg></span><span class="stamp">动画示意　00:06</span></button>
+<video src="indoor.mp4" poster="indoor.jpg" width="960" height="544" preload="none" controls playsinline aria-label="室内主动逃逸"><a href="indoor.mp4">查看视频</a></video>
+<button class="cover" type="button" aria-label="播放室内主动逃逸" hidden><span class="play"></span><span class="stamp">02:22</span></button>
 </div>
-<figcaption><strong>主动避让</strong>障碍物靠近悬停中的无人机时，飞机自动后退，与障碍物保持安全距离。</figcaption>
-</figure></section>
+<figcaption><strong>室内主动逃逸</strong>在室内让障碍物靠近初代测试机，观察无人机如何主动避开障碍物。</figcaption>
+</figure>
+<figure>
+<div class="movie vertical">
+<video src="takeoff.mp4" poster="takeoff.jpg" width="720" height="1280" preload="none" controls playsinline aria-label="起降阶段主动逃逸"><a href="takeoff.mp4">查看视频</a></video>
+<button class="cover" type="button" aria-label="播放起降阶段主动逃逸" hidden><span class="play"></span><span class="stamp">00:43</span></button>
+</div>
+<figcaption><strong>起降阶段主动逃逸</strong>在起飞和降落过程中，测试无人机遇到近距离障碍物时的避让动作。</figcaption>
+</figure>
+</section>
 <section><h2>STM32 旋转倒立摆<small>独立项目</small></h2>
 <figure>
-<div class="movie">
-<video src="pendulum.mp4" poster="project1.jpg" preload="none" controls playsinline aria-label="自动起摆与抗扰动演示动画"></video>
-<button type="button" aria-label="播放自动起摆与抗扰动演示动画" hidden><img src="project1.jpg" alt=""><span class="play"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5.6Q9 3.7 10.8 4.7L28 15Q29.5 16 28 17L10.8 27.3Q9 28.3 9 26.4Z" fill="currentColor"/></svg></span><span class="stamp">动画示意　00:09</span></button>
+<div class="movie vertical">
+<video src="pid.mp4" poster="pid.jpg" width="320" height="568" preload="none" controls playsinline aria-label="转盘调速"><a href="pid.mp4">查看视频</a></video>
+<button class="cover" type="button" aria-label="播放转盘调速" hidden><span class="play"></span><span class="stamp">00:26</span></button>
 </div>
-<figcaption><strong>自动起摆与抗扰动</strong>摆杆从自然下垂状态自动起摆并保持直立。受到轻微扰动后，摆杆自行恢复平衡。</figcaption>
-</figure></section>
+<figcaption><strong>转盘调速</strong>通过 PID 控制倒立摆底部转盘的转速。</figcaption>
+</figure>
+</section>
 <section><h2>Pixhawk 四旋翼避障系统<small>本科毕设</small></h2>
 <figure>
-<div class="pair"><img src="project2.jpg" alt="F450 四旋翼整机示意图"><img src="airframe.jpg" alt="机身搭载的飞控与接线示意图"></div>
-<figcaption>为避障测试组装的 F450 四旋翼无人机，左图为整机，右图为飞控和接线细节。</figcaption>
+<a class="photo" href="thesis.webp"><img loading="lazy" src="thesis.webp" width="2048" height="1536" alt="工作台上组装好的四旋翼无人机和机身接线"></a>
+<figcaption>本科毕业设计时组装的四旋翼无人机，用于避障测试。</figcaption>
 </figure>
-<figure>
-<div class="pair"><img src="board.jpg" alt="集线板设计示意图"><img src="pcb.jpg" alt="集线板实物外观示意图"></div>
-<figcaption>为连接四个方向的超声波测距模块，自行设计并制作的 I²C 集线板。</figcaption>
-</figure>
-<figure>
-<div class="movie">
-<video src="sonar.mp4" poster="project2.jpg" preload="none" controls playsinline aria-label="定高避障演示动画"></video>
-<button type="button" aria-label="播放定高避障演示动画" hidden><img src="project2.jpg" alt=""><span class="play"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5.6Q9 3.7 10.8 4.7L28 15Q29.5 16 28 17L10.8 27.3Q9 28.3 9 26.4Z" fill="currentColor"/></svg></span><span class="stamp">动画示意　00:06</span></button>
-</div>
-<figcaption><strong>定高避障</strong>无人机在定高模式下向前飞行，检测到前方障碍物后停止前进。</figcaption>
-</figure></section>
+</section>
 <section><h2>RoboMaster 空中机器人<small>竞赛项目</small></h2>
 <figure>
-<div class="pair"><img src="model.jpg" alt="空中机器人三维模型示意图"><img src="project3.jpg" alt="空中机器人飞行姿态示意图"></div>
-<figcaption>空中机器人整机与云台。左图展示三维结构，右图展示飞行姿态。</figcaption>
-</figure></section>
+<a class="photo" href="rm.webp"><img loading="lazy" src="rm.webp" width="2048" height="1536" alt="装有矩形防护框的 RoboMaster 四旋翼无人机"></a>
+<figcaption>装好防护框的 RM 无人机，四副螺旋桨都位于框架内。</figcaption>
+</figure>
+<figure>
+<div class="movie vertical">
+<video src="rm-flight.mp4" poster="rm-flight.jpg" width="544" height="960" preload="none" controls playsinline aria-label="RM 无人机试飞"><a href="rm-flight.mp4">查看视频</a></video>
+<button class="cover" type="button" aria-label="播放RM 无人机试飞" hidden><span class="play"></span><span class="stamp">00:07</span></button>
+</div>
+<figcaption>RM 无人机试飞画面。</figcaption>
+</figure>
+</section>
 </article>
 </main>
+<dialog aria-label="查看实拍照片"><img alt=""><button aria-label="关闭大图" type="button">×</button></dialog>
 <script>
-const movies=Array.from(document.querySelectorAll('video'));
-movies.forEach(v=>{
- const b=v.nextElementSibling;
- b.hidden=false;
- function showCover(){b.hidden=false}
- b.addEventListener('click',()=>{
-   b.hidden=true;
-   v.play().catch(()=>{b.hidden=true;v.controls=true});
- });
- v.addEventListener('play',()=>{b.hidden=true;movies.forEach(other=>{if(v!==other)other.pause()})});
- v.addEventListener('ended',showCover);
+const movies = [...document.querySelectorAll('video')];
+movies.forEach(video => {
+  const button = video.nextElementSibling;
+  button.hidden = false;
+  button.onclick = () => {
+    button.hidden = true;
+    video.play().catch(() => {video.controls = true});
+  };
+  video.onplay = () => {
+    button.hidden = true;
+    movies.forEach(other => {if(other !== video) other.pause()});
+  };
+  video.onended = () => {video.load();button.hidden=false};
 });
+const box = document.querySelector('dialog');
+if (box.showModal) {
+  for (const a of document.querySelectorAll('.photo')) {
+    a.onclick = event => {
+      if(event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const photo = box.querySelector('img');
+      photo.src=a.href;
+      photo.alt=a.firstElementChild.alt;
+      box.showModal();
+    };
+  }
+  box.onclick=()=>box.close();
+}
 </script>
 </body>
 </html>
+
